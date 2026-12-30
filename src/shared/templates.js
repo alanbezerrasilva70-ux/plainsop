@@ -124,7 +124,7 @@ export function renderTemplateMarkdown(template) {
 
   lines.push("");
   lines.push("---");
-  lines.push("*Documented privately offline with PlainSOP — https://alanbezerrasilva70-ux.github.io/plainsop/*");
+  lines.push("*Documented privately offline with PlainSOP — https://plainsop.pages.dev/*");
   lines.push("");
 
   return lines.join("\n");
