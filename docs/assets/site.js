@@ -55,7 +55,7 @@
 5. Export the final onboarding guide to PDF or Markdown and send the kickoff handoff document to the client stakeholder.
 
 ---
-*Documented privately offline with PlainSOP — https://alanbezerrasilva70-ux.github.io/plainsop/*
+*Documented privately offline with PlainSOP — https://plainsop.pages.dev/*
 `
     },
     "msp-handoff": {
@@ -74,7 +74,7 @@
 5. Export the escalation guide in Markdown and paste directly into the internal ticket worklog.
 
 ---
-*Documented privately offline with PlainSOP — https://alanbezerrasilva70-ux.github.io/plainsop/*
+*Documented privately offline with PlainSOP — https://plainsop.pages.dev/*
 `
     },
     "qa-bug-repro": {
@@ -93,7 +93,7 @@
 5. Export clean Markdown and attach it directly to the Jira, Linear, or GitHub issue.
 
 ---
-*Documented privately offline with PlainSOP — https://alanbezerrasilva70-ux.github.io/plainsop/*
+*Documented privately offline with PlainSOP — https://plainsop.pages.dev/*
 `
     },
     "monthly-bookkeeping": {
@@ -112,7 +112,7 @@
 5. Archive the signed close checklist as a standalone offline HTML or PDF record.
 
 ---
-*Documented privately offline with PlainSOP — https://alanbezerrasilva70-ux.github.io/plainsop/*
+*Documented privately offline with PlainSOP — https://plainsop.pages.dev/*
 `
     },
     "saas-setup": {
@@ -131,7 +131,7 @@
 5. Export this setup guide to Notion or Confluence so future hires can self-serve cleanly.
 
 ---
-*Documented privately offline with PlainSOP — https://alanbezerrasilva70-ux.github.io/plainsop/*
+*Documented privately offline with PlainSOP — https://plainsop.pages.dev/*
 `
     }
   };

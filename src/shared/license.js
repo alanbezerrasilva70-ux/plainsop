@@ -24,9 +24,9 @@ export const REVIEW_PROMPT_EXPORT_THRESHOLD = 3;
  * assim que os 3 produtos forem criados na loja).
  */
 export const CHECKOUT_URLS = {
-  soloMonthly: "https://alanbezerrasilva70-ux.github.io/plainsop/#pricing",
-  soloAnnual: "https://alanbezerrasilva70-ux.github.io/plainsop/#pricing",
-  agencyMonthly: "https://alanbezerrasilva70-ux.github.io/plainsop/#pricing"
+  soloMonthly: "https://plainsop.pages.dev/#pricing",
+  soloAnnual: "https://plainsop.pages.dev/#pricing",
+  agencyMonthly: "https://plainsop.pages.dev/#pricing"
 };
 
 /**

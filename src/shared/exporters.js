@@ -17,7 +17,7 @@
 import { blobToDataUrl } from "./db.js";
 import { isProPlan, isAgencyPlan } from "./license.js";
 
-const PLG_SITE_URL = "https://alanbezerrasilva70-ux.github.io/plainsop/";
+const PLG_SITE_URL = "https://plainsop.pages.dev/";
 
 /**
  * Escapa caracteres especiais para inserção segura em documentos HTML exportados.
