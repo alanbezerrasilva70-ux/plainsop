@@ -56,11 +56,12 @@
 
       <h2>4. Optional Paid Pro License Verification</h2>
       <p>
-        Using the Free plan requires no account and sends zero network requests. If you purchase a Solo Pro or Agency
-        subscription through our checkout partner (<strong>Payhip</strong> with Stripe, or <strong>Dodo Payments</strong>)
-        and explicitly click <em>Activate Pro License</em> inside the extension, only the license key you entered is
-        transmitted to the payment provider's license verification endpoint to confirm active subscription status.
-        No screenshots, browsing history, or SOP content are ever transmitted.
+        Using the Free plan requires no account and sends zero network requests. If you purchase a one-time Solo Pro
+        or Freelancer &amp; Agency license through our checkout partner (<strong>Payhip</strong> powered by Stripe)
+        and explicitly click <em>Activate Pro License</em> inside the extension, PlainSOP requests access strictly to
+        <code>https://payhip.com/*</code> and sends <strong>only the license key you entered</strong> to Payhip's
+        verification endpoint (<code>https://payhip.com/api/v2/license/verify</code>) to confirm active license status.
+        No screenshots, browsing history, DOM text, or SOP content are ever transmitted.
       </p>
 
       <h2>5. Deleting Your Local Data</h2>

@@ -39,6 +39,7 @@ Outputs:
   - `activeTab`: Captures screenshots (`captureVisibleTab`) of the active tab strictly when the user clicks **Start Recording**.
   - `scripting`: Injects `src/content-script.js` on demand into the active tab only during an active recording session.
   - `storage`: Persists local settings, export counter, and optional Pro license state in `storage.local` (guide steps and PNG blobs are stored locally in `IndexedDB`).
+  - `https://payhip.com/*` (`optional_host_permissions` on Edge/Opera; `host_permissions` on Firefox): Contacted **only** when a paid user explicitly clicks **Activate Pro License** to verify their Payhip license key (`GET https://payhip.com/api/v2/license/verify`). Free users generate zero network traffic.
 - **No `<all_urls>`, no remote scripts, no `innerHTML`, no `eval()`.**
 
 ## Support

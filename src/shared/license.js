@@ -1,43 +1,59 @@
 /**
  * src/shared/license.js
  * ============================================================================
- * Gerenciamento de estado local (Plano Free / Solo Pro / Agency), contagem
- * de exportações (para o pedido discreto de review na 3ª exportação) e
- * adaptador plugável de validação de License Key (Payhip / Dodo Payments).
+ * Gerenciamento de estado local (Plano Free / Solo Pro / Freelancer & Agency),
+ * contagem de exportações (pedido discreto de review na 3ª exportação) e
+ * validação real de License Keys via Payhip API v2 (sem servidor próprio!).
  *
  * REGRAS DE SEGURANÇA & PRIVACIDADE:
- *   1. Por padrão no MVP offline (`LIVE_PROVIDER = "stub"`), NENHUMA requisição
- *      externa é feita — 100% compatível com `data_collection_permissions: none`.
- *   2. Assim que você cadastrar os 3 produtos na Payhip (ou ativar Dodo Payments),
- *      basta preencher os links de checkout abaixo e o endpoint/chave pública,
- *      atualizando também `docs/privacy.html` e as notas da Firefox AMO.
+ *   1. Usuários do plano Free NUNCA geram requisições de rede — 100% offline.
+ *   2. A chamada à Payhip (`https://payhip.com/api/v2/license/verify`) só ocorre
+ *      quando o usuário cola sua chave e clica explicitamente em "Activate Pro License".
+ *   3. As chaves abaixo (`prod_sk_...`) são Product Secret Keys oficiais da Payhip,
+ *      criadas exclusivamente para validação de licenças no lado do cliente (não dão
+ *      acesso à conta, vendas ou reembolsos — nunca use a API Key mestra da conta!).
  * ============================================================================
  */
 
-import { storageGet, storageSet } from "./api.js";
+import { storageGet, storageSet, ensureOriginPermission } from "./api.js";
 
 export const FREE_STEP_LIMIT = 12;
 export const REVIEW_PROMPT_EXPORT_THRESHOLD = 3;
 
 /**
- * Links de checkout (substituir pelos links reais da Payhip / Dodo Payments
- * assim que os 3 produtos forem criados na loja).
+ * Links reais de checkout na Payhip (pagamento único em USD, sem mensalidade).
  */
 export const CHECKOUT_URLS = {
-  soloMonthly: "https://plainsop.pages.dev/#pricing",
-  soloAnnual: "https://plainsop.pages.dev/#pricing",
-  agencyMonthly: "https://plainsop.pages.dev/#pricing"
+  soloPro: "https://payhip.com/b/z8Gob",
+  agency: "https://payhip.com/b/gLuYy",
+  // Aliases mantidos por compatibilidade com referências anteriores
+  soloMonthly: "https://payhip.com/b/z8Gob",
+  soloAnnual: "https://payhip.com/b/z8Gob",
+  agencyMonthly: "https://payhip.com/b/gLuYy"
 };
 
 /**
  * Configuração do provedor de validação de licença:
- *   - "stub": modo offline seguro de desenvolvimento (sem tráfego de rede).
- *   - "payhip": usa a API oficial da Payhip (requer `payhipProductKey`).
- *   - "dodo": usa a API pública de License Keys da Dodo Payments.
+ *   - "payhip": validação direta via Payhip API v2 (`product-secret-key` por produto).
+ *   - "dodo": adaptador pronto caso migre futuramente para Dodo Payments MoR.
+ *   - "stub": modo offline de desenvolvimento.
  */
 export const LICENSE_CONFIG = {
-  provider: "stub",
+  provider: "payhip",
+  payhipOrigin: "https://payhip.com/*",
   payhipVerifyEndpoint: "https://payhip.com/api/v2/license/verify",
+  payhipProducts: [
+    {
+      tier: "agency",
+      label: "Freelancer & Agency",
+      productSecretKey: "prod_sk_gLuYy_b784f939f3719d3a17778a3b0e2ca42f59d43b56"
+    },
+    {
+      tier: "solo_pro",
+      label: "Solo Pro",
+      productSecretKey: "prod_sk_z8Gob_213d78a6a4fe61ea570a0b34b431281358f306c3"
+    }
+  ],
   dodoVerifyEndpoint: "https://live.dodopayments.com/licenses/validate"
 };
 
@@ -112,27 +128,109 @@ export async function recordSuccessfulExport() {
 }
 
 /**
+ * Consulta a API v2 da Payhip para verificar se `licenseKey` pertence a um produto específico.
+ * Nota oficial da Payhip: chaves inexistentes/de outro produto retornam corpo vazio (`""`).
+ */
+async function verifyPayhipProduct(licenseKey, productSecretKey) {
+  const url = `${LICENSE_CONFIG.payhipVerifyEndpoint}?license_key=${encodeURIComponent(licenseKey)}`;
+  const response = await fetch(url, {
+    method: "GET",
+    headers: {
+      "product-secret-key": productSecretKey
+    }
+  });
+
+  if (!response.ok) {
+    return { matched: false, enabled: false };
+  }
+
+  const rawText = await response.text();
+  if (!rawText || !rawText.trim()) {
+    return { matched: false, enabled: false };
+  }
+
+  let parsed = null;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (_err) {
+    return { matched: false, enabled: false };
+  }
+
+  const data = parsed && parsed.data ? parsed.data : null;
+  if (!data || !data.license_key) {
+    return { matched: false, enabled: false };
+  }
+
+  return {
+    matched: true,
+    enabled: Boolean(data.enabled)
+  };
+}
+
+/**
  * Valida uma License Key somente quando o usuário clica explicitamente em "Activate Pro License".
  */
 export async function activateLicenseKey(rawKey) {
   const key = (rawKey || "").trim();
-  if (key.length < 10) {
+  if (key.length < 8) {
     return {
       ok: false,
-      message: "Please enter a valid license key from your purchase receipt email."
+      message: "Please enter the valid license key from your Payhip receipt email."
     };
   }
 
-  // Modo stub/offline antes de conectar o checkout ao vivo da Payhip/Dodo
-  if (LICENSE_CONFIG.provider === "stub") {
-    return {
-      ok: false,
-      message:
-        "Online license verification is not enabled yet in this local v0.1.0 build. Once checkout goes live on Payhip/Dodo, your purchase key will activate Solo Pro or Agency right here."
-    };
+  if (LICENSE_CONFIG.provider === "payhip") {
+    // Solicita permissão somente para `https://payhip.com/*` durante o clique do usuário
+    const granted = await ensureOriginPermission(LICENSE_CONFIG.payhipOrigin);
+    if (!granted) {
+      return {
+        ok: false,
+        message:
+          "Permission to contact payhip.com is required once to verify your license key. PlainSOP never sends screenshots or browsing data."
+      };
+    }
+
+    try {
+      let foundDisabled = false;
+      for (const product of LICENSE_CONFIG.payhipProducts) {
+        const result = await verifyPayhipProduct(key, product.productSecretKey);
+        if (result.matched && result.enabled) {
+          await updateLocalSettings({
+            planTier: product.tier,
+            licenseKeyHash: await sha256Hex(key),
+            lastValidatedAt: Date.now()
+          });
+          return {
+            ok: true,
+            planTier: product.tier,
+            message: `${product.label} license activated locally. Thank you for supporting PlainSOP!`
+          };
+        }
+        if (result.matched && !result.enabled) {
+          foundDisabled = true;
+        }
+      }
+
+      if (foundDisabled) {
+        return {
+          ok: false,
+          message: "This license key has been disabled or refunded. Contact plainsop@outlook.com for help."
+        };
+      }
+
+      return {
+        ok: false,
+        message: "License key not found. Double-check the key in your Payhip purchase email and try again."
+      };
+    } catch (_err) {
+      return {
+        ok: false,
+        message: "Network error while contacting Payhip to verify your key. Check your connection and try again."
+      };
+    }
   }
 
-  // Adaptador pronto para Dodo Payments (License Keys API pública sem servidor)
+  // Adaptador pronto para Dodo Payments (caso migre para MoR no futuro)
   if (LICENSE_CONFIG.provider === "dodo") {
     try {
       const response = await fetch(LICENSE_CONFIG.dodoVerifyEndpoint, {

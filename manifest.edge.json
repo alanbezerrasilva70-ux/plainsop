@@ -26,5 +26,8 @@
     "activeTab",
     "storage",
     "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://payhip.com/*"
   ]
 }

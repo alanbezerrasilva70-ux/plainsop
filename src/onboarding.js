@@ -18,9 +18,11 @@ import { triggerLocalDownload, slugifyFilename } from "./shared/exporters.js";
 import {
   CHECKOUT_URLS,
   getLocalSettings,
+  updateLocalSettings,
   activateLicenseKey,
   deactivateLicense,
-  isProPlan
+  isProPlan,
+  isAgencyPlan
 } from "./shared/license.js";
 
 const openEditorTopBtn = document.getElementById("openEditorTopBtn");
@@ -33,9 +35,12 @@ const licenseInput = document.getElementById("licenseInput");
 const activateBtn = document.getElementById("activateBtn");
 const deactivateBtn = document.getElementById("deactivateBtn");
 const licenseStatus = document.getElementById("licenseStatus");
+const agencyBrandingBox = document.getElementById("agencyBrandingBox");
+const agencyBrandInput = document.getElementById("agencyBrandInput");
+const saveBrandBtn = document.getElementById("saveBrandBtn");
 
-soloCheckoutLink.href = CHECKOUT_URLS.soloMonthly;
-agencyCheckoutLink.href = CHECKOUT_URLS.agencyMonthly;
+soloCheckoutLink.href = CHECKOUT_URLS.soloPro;
+agencyCheckoutLink.href = CHECKOUT_URLS.agency;
 
 async function loadTemplateIntoEditor(template) {
   const guide = await createGuide({
@@ -152,6 +157,22 @@ async function refreshLicenseUi() {
   } else {
     deactivateBtn.classList.add("hidden");
   }
+
+  if (agencyBrandingBox && agencyBrandInput) {
+    if (isAgencyPlan(settings)) {
+      agencyBrandingBox.classList.remove("hidden");
+      agencyBrandInput.value = settings.agencyBrandName || "";
+    } else {
+      agencyBrandingBox.classList.add("hidden");
+    }
+  }
+}
+
+if (saveBrandBtn && agencyBrandInput) {
+  saveBrandBtn.addEventListener("click", async () => {
+    await updateLocalSettings({ agencyBrandName: agencyBrandInput.value.trim() });
+    licenseStatus.textContent = "Agency brand name saved locally for white-label exports.";
+  });
 }
 
 activateBtn.addEventListener("click", async () => {

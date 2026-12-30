@@ -29,6 +29,9 @@
     "storage",
     "scripting"
   ],
+  "host_permissions": [
+    "https://payhip.com/*"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "plainsop@outlook.com",
@@ -36,6 +39,9 @@
       "data_collection_permissions": {
         "required": [
           "none"
+        ],
+        "optional": [
+          "authenticationInfo"
         ]
       }
     }

@@ -114,8 +114,8 @@
 
     <section class="section two-col" id="pricing">
       <div>
-        <h2>Simple, Transparent Pricing</h2>
-        <p class="section-sub">No mandatory team minimums. Keep every screenshot offline on your machine.</p>
+        <h2>Simple, One-Time Pricing — Zero Subscriptions</h2>
+        <p class="section-sub">Pay once, own offline forever. No monthly fees, no mandatory team minimums.</p>
         <div class="pricing-grid">
           <article class="card price-card">
             <h3>Free</h3>
@@ -133,31 +133,32 @@
           <article class="card price-card featured">
             <span class="badge badge-accent">Most Popular</span>
             <h3>Solo Pro</h3>
-            <p class="price">$9<span> / mo</span></p>
-            <p class="price-alt">or <strong>$69/yr</strong> (save 36%)</p>
+            <p class="price">$39<span> / one-time</span></p>
+            <p class="price-alt"><strong>Lifetime license</strong> — zero monthly fees</p>
             <ul>
               <li>Unlimited steps per guide</li>
               <li><strong>Auto-PII Regex Blur</strong> (emails, phones, cards, IPs)</li>
               <li>Clean exports with zero PlainSOP footer</li>
               <li>Full Pro B2B SOP template pack</li>
-              <li>Local backup bundle export</li>
+              <li>Instant License Key via email</li>
             </ul>
-            <a id="soloCheckoutLink" href="#activate" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Upgrade to Solo Pro
+            <a id="soloCheckoutLink" href="https://payhip.com/b/z8Gob" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Get Solo Pro ($39) ↗
             </a>
           </article>
 
           <article class="card price-card">
             <h3>Freelancer / Agency</h3>
-            <p class="price">$19<span> / mo</span></p>
+            <p class="price">$79<span> / one-time</span></p>
+            <p class="price-alt"><strong>White-label license</strong> — own forever</p>
             <ul>
               <li>Everything in Solo Pro</li>
-              <li>Custom company logo on PDF &amp; HTML headers</li>
+              <li>Custom company name &amp; logo on exported HTML headers</li>
               <li>White-label client handoff playbooks</li>
-              <li>Local client workspace profiles</li>
+              <li>Built for MSPs &amp; IT consultants</li>
             </ul>
-            <a id="agencyCheckoutLink" href="#activate" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Upgrade to Agency
+            <a id="agencyCheckoutLink" href="https://payhip.com/b/gLuYy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Get Agency License ($79) ↗
             </a>
           </article>
         </div>
@@ -168,7 +169,7 @@
         <p class="section-sub">
           Current plan: <strong id="currentPlanLabel">Free</strong>
         </p>
-        <label for="licenseInput" class="field-label">License Key</label>
+        <label for="licenseInput" class="field-label">Payhip License Key</label>
         <input
           id="licenseInput"
           type="text"
@@ -181,9 +182,24 @@
           <button id="deactivateBtn" type="button" class="btn btn-subtle hidden">Deactivate</button>
         </div>
         <p id="licenseStatus" class="status-text" role="status"></p>
+
+        <div id="agencyBrandingBox" class="agency-branding-box hidden">
+          <label for="agencyBrandInput" class="field-label">Agency / Company Name (White-Label Header)</label>
+          <input
+            id="agencyBrandInput"
+            type="text"
+            class="text-input"
+            placeholder="e.g., Acme Managed IT Services"
+            maxlength="80"
+          />
+          <div class="license-actions">
+            <button id="saveBrandBtn" type="button" class="btn btn-secondary">Save Brand Name</button>
+          </div>
+        </div>
+
         <p class="privacy-note">
-          <strong>Privacy guarantee:</strong> PlainSOP never phones home in the background. License keys are checked
-          only when you explicitly click <em>Activate Pro License</em>. Support: <code>plainsop@outlook.com</code>.
+          <strong>Privacy guarantee:</strong> PlainSOP never phones home in the background. License keys are verified
+          against Payhip only when you explicitly click <em>Activate Pro License</em>. Support: <code>plainsop@outlook.com</code>.
         </p>
       </aside>
     </section>

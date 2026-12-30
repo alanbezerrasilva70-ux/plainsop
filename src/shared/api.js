@@ -112,3 +112,27 @@ export async function setActionBadge(text, backgroundColor) {
     await extApi.action.setBadgeBackgroundColor({ color: backgroundColor });
   }
 }
+
+/**
+ * Solicita (somente sob demanda, em clique explícito do usuário) permissão de host
+ * para um domínio específico (ex.: `https://payhip.com/*` para validar License Key).
+ * Usuários do plano Free nunca veem esse pedido nem geram tráfego de rede.
+ */
+export async function ensureOriginPermission(originPattern) {
+  if (!extApi.permissions || typeof extApi.permissions.contains !== "function") {
+    return true;
+  }
+  try {
+    const alreadyGranted = await extApi.permissions.contains({
+      origins: [originPattern]
+    });
+    if (alreadyGranted) return true;
+    return Boolean(
+      await extApi.permissions.request({
+        origins: [originPattern]
+      })
+    );
+  } catch (_err) {
+    return false;
+  }
+}
