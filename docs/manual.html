@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainSOP Manual — Offline Recording, Canvas PII Blur &amp; PDF Export</title>
+  <meta
+    name="description"
+    content="Complete usage manual for PlainSOP: how offline recording, irreversible canvas PII redaction, and clean Print-to-PDF export work."
+  />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-mark" aria-hidden="true">P</span>
+        <span>PlainSOP</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="manual.html" class="active">Manual</a>
+        <a href="templates.html">Free Templates</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container section">
+    <span class="badge badge-offline">User Manual · v0.1.0</span>
+    <h1>PlainSOP Documentation &amp; Privacy Architecture</h1>
+    <p class="section-lead">
+      Everything you need to record step-by-step browser SOPs privately, permanently redact sensitive client data,
+      and export clean files for your team.
+    </p>
+
+    <div class="diagram-flow" aria-label="PlainSOP Offline Data Flow">
+      <span class="diagram-node accent">1. Click Start Recording</span>
+      <span>→</span>
+      <span class="diagram-node">2. On-Demand Tab Capture</span>
+      <span>→</span>
+      <span class="diagram-node">3. Local IndexedDB (PNG)</span>
+      <span>→</span>
+      <span class="diagram-node accent">4. Canvas Pixel Blur</span>
+      <span>→</span>
+      <span class="diagram-node">5. Export PDF / MD / HTML</span>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>1. Recording a Workflow</h2>
+        <ol>
+          <li>Pin <strong>PlainSOP</strong> to your browser toolbar (Edge, Firefox, or Opera / Opera GX).</li>
+          <li>Navigate to the web app or portal you want to document.</li>
+          <li>Click the PlainSOP icon, optionally enter a guide title, and click <strong>Start Recording</strong>.</li>
+          <li>Click buttons, links, or form inputs naturally. Password fields (<code>type="password"</code>) are never logged.</li>
+          <li>Click <strong>Stop &amp; Open Editor</strong> (or the floating Stop pill) to review every step locally.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>2. Irreversible Canvas PII Redaction</h2>
+        <p>
+          Inside the local editor, choose either <strong>Pixel Blur (Permanent)</strong> or
+          <strong>Solid Bar (Permanent)</strong> in the toolbar, then click and drag directly across any sensitive
+          region of a screenshot (client emails, IP addresses, invoices, or account numbers).
+        </p>
+        <p>
+          As soon as you release the mouse, PlainSOP overwrites the actual pixel buffer inside the HTML5
+          <code>&lt;canvas&gt;</code> and writes a brand-new PNG blob back into local <code>IndexedDB</code>.
+          No original pixels remain inside exported HTML or PDF files.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>3. Print-to-PDF Best Practices</h2>
+        <p>
+          PlainSOP uses dedicated <code>@media print</code> CSS instead of bloated external PDF libraries.
+          When clicking <strong>Print / Save PDF</strong>:
+        </p>
+        <ul>
+          <li>Set Destination to <strong>Save as PDF</strong>.</li>
+          <li>Enable <strong>Background graphics</strong> in Print settings so numbered step badges stay crisp.</li>
+          <li>PlainSOP automatically removes browser header/footer URLs via <code>@page</code> print styling for a clean executive layout.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>4. Troubleshooting &amp; Known Browser Limits</h2>
+        <ul>
+          <li>
+            <strong>Internal browser pages:</strong> Pages starting with <code>edge://</code>, <code>about:</code>,
+            <code>opera://</code>, or extension stores block all browser extensions for security. Switch to a regular
+            <code>https://</code> tab before clicking Start Recording.
+          </li>
+          <li>
+            <strong>Cross-origin iframes &amp; closed Shadow DOM:</strong> Browsers isolate embedded third-party frames
+            from content scripts. If a click inside a third-party iframe isn't captured automatically, click
+            <strong>+ Add Manual Step</strong> in the editor and upload or edit the step caption directly.
+          </li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 PlainSOP · Support: <a href="mailto:plainsop@outlook.com">plainsop@outlook.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="templates.html">Templates</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

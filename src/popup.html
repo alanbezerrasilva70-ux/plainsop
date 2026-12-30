@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainSOP</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="PlainSOP logo" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">PlainSOP</h1>
+          <span class="badge badge-offline">Offline · Local Only</span>
+        </div>
+      </div>
+      <span id="planBadge" class="badge badge-accent">Free</span>
+    </header>
+
+    <section id="alertBox" class="alert hidden" role="alert"></section>
+
+    <section class="control-card card">
+      <div id="idlePanel">
+        <label for="guideTitleInput" class="field-label">Guide title (optional)</label>
+        <input
+          id="guideTitleInput"
+          type="text"
+          class="text-input"
+          placeholder="e.g. Client Onboarding Checklist"
+          maxlength="80"
+        />
+        <button id="startBtn" type="button" class="btn btn-primary btn-full">
+          Start Recording
+        </button>
+        <p class="helper-note">
+          Captures clicks and screenshots locally on the active tab. Zero cloud uploads.
+        </p>
+      </div>
+
+      <div id="recordingPanel" class="hidden">
+        <div class="rec-status">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <strong id="recCounter">Recording — 0 / 12 steps</strong>
+        </div>
+        <p class="helper-note">
+          Click through your workflow in the active tab, then stop to blur sensitive data and export.
+        </p>
+        <div class="rec-actions">
+          <button id="resumeTabBtn" type="button" class="btn btn-secondary btn-full">
+            Attach to Current Tab
+          </button>
+          <button id="stopBtn" type="button" class="btn btn-danger btn-full">
+            Stop &amp; Open Editor
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guides-section">
+      <div class="section-head">
+        <h2>Recent Local Guides</h2>
+        <button id="openEditorBtn" type="button" class="link-btn">Open Editor</button>
+      </div>
+      <ul id="guidesList" class="guides-list"></ul>
+      <p id="emptyGuides" class="empty-state hidden">
+        No local guides yet. Start recording or load a free SOP template.
+      </p>
+    </section>
+
+    <footer class="popup-footer">
+      <button id="onboardingBtn" type="button" class="btn btn-secondary btn-sm">
+        Templates &amp; Pro
+      </button>
+      <a
+        href="https://alanbezerrasilva70-ux.github.io/plainsop/manual.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-subtle btn-sm"
+      >
+        Manual ↗
+      </a>
+    </footer>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

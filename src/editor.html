@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainSOP Editor — Offline SOP &amp; PII Redaction</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" aria-label="Local Guides">
+      <div class="sidebar-head">
+        <div class="brand-row">
+          <img src="icons/icon-48.png" alt="PlainSOP logo" class="brand-img" />
+          <div>
+            <strong>PlainSOP</strong>
+            <div class="badge badge-offline">100% Offline</div>
+          </div>
+        </div>
+        <button id="newGuideBtn" type="button" class="btn btn-secondary btn-sm">+ New</button>
+      </div>
+
+      <div class="sidebar-section-label">Your Local Guides</div>
+      <ul id="sidebarGuides" class="sidebar-list"></ul>
+
+      <div class="sidebar-footer">
+        <span id="sidebarPlanBadge" class="badge badge-accent">Free Plan</span>
+        <button id="openOnboardingBtn" type="button" class="btn btn-subtle btn-sm">
+          Templates &amp; Pro
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar no-print">
+        <div class="title-wrap">
+          <label for="guideTitle" class="sr-only">Guide Title</label>
+          <input
+            id="guideTitle"
+            type="text"
+            class="title-input"
+            placeholder="Untitled SOP Guide"
+            maxlength="120"
+          />
+          <span id="guideMeta" class="guide-meta">0 steps</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="tool-group" aria-label="Redaction brush mode">
+            <label for="redactModeSelect" class="tool-label">Redaction tool:</label>
+            <select id="redactModeSelect" class="select-input">
+              <option value="pixelate">Pixel Blur (Permanent)</option>
+              <option value="solid">Solid Bar (Permanent)</option>
+            </select>
+          </div>
+          <button id="autoPiiBtn" type="button" class="btn btn-secondary">
+            Auto-PII Blur (Pro)
+          </button>
+          <button id="copyMdBtn" type="button" class="btn btn-secondary">
+            Copy Markdown
+          </button>
+          <button id="exportMdBtn" type="button" class="btn btn-secondary">
+            Export .md
+          </button>
+          <button id="exportHtmlBtn" type="button" class="btn btn-secondary">
+            Export .html
+          </button>
+          <button id="printPdfBtn" type="button" class="btn btn-primary">
+            Print / Save PDF
+          </button>
+        </div>
+      </header>
+
+      <div id="statusToast" class="toast no-print hidden" role="status"></div>
+
+      <section id="reviewBanner" class="review-banner card no-print hidden" role="region" aria-label="Review request">
+        <p>
+          <strong>Just saved 15 minutes?</strong> A quick review helps PlainSOP stay private and ad-free.
+        </p>
+        <div class="review-actions">
+          <a
+            href="https://alanbezerrasilva70-ux.github.io/plainsop/#install"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            Leave a Review ↗
+          </a>
+          <button id="dismissReviewBtn" type="button" class="btn btn-subtle btn-sm">Dismiss</button>
+        </div>
+      </section>
+
+      <main class="canvas-area">
+        <div class="print-only-header">
+          <h1 id="printTitle">Untitled SOP Guide</h1>
+          <p id="printMeta"></p>
+        </div>
+
+        <p class="editor-tip no-print">
+          <strong>Irreversible PII Protection:</strong> Click and drag anywhere on a screenshot below to permanently
+          overwrite sensitive pixels inside the PNG file before exporting.
+        </p>
+
+        <div id="stepsContainer" class="steps-container"></div>
+
+        <div class="add-step-bar no-print">
+          <button id="addManualStepBtn" type="button" class="btn btn-secondary">
+            + Add Manual Step
+          </button>
+        </div>
+
+        <footer id="plgPrintFooter" class="plg-print-footer">
+          Documented privately offline with PlainSOP — https://alanbezerrasilva70-ux.github.io/plainsop/
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

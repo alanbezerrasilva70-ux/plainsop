@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — PlainSOP Browser Extension</title>
+  <meta
+    name="description"
+    content="PlainSOP Privacy Policy: 100% local offline processing in IndexedDB, zero analytics, zero cloud uploads of captured screenshots."
+  />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-mark" aria-hidden="true">P</span>
+        <span>PlainSOP</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="manual.html">Manual</a>
+        <a href="templates.html">Free Templates</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container section">
+    <span class="badge badge-offline">Last Updated: December 30, 2026</span>
+    <h1>PlainSOP Privacy Policy</h1>
+
+    <div class="card">
+      <h2>1. Offline-First &amp; Local Storage Architecture</h2>
+      <p>
+        PlainSOP is designed from the ground up to keep your operational workflows private. All screenshots,
+        step descriptions, redactions, and exported guides are processed and stored <strong>exclusively on your local
+        device</strong> inside your browser's built-in <code>IndexedDB</code> and <code>storage.local</code> storage.
+      </p>
+
+      <h2>2. Data We Do NOT Collect</h2>
+      <ul>
+        <li>We do <strong>not</strong> upload your screenshots, DOM content, URLs, or SOP documents to any remote server.</li>
+        <li>We do <strong>not</strong> run analytics scripts, advertising pixels, behavioral trackers, or telemetry beacons.</li>
+        <li>We do <strong>not</strong> log or record values entered into password fields (<code>type="password"</code>).</li>
+        <li>We do <strong>not</strong> sell, rent, or transfer user data to third parties.</li>
+      </ul>
+
+      <h2>3. Browser Permissions Explained</h2>
+      <ul>
+        <li><code>activeTab</code>: Grants temporary access to capture the visible screenshot of your active tab strictly when you click <em>Start Recording</em>.</li>
+        <li><code>scripting</code>: Injects PlainSOP's local recorder script on demand into the active tab only while recording is active. PlainSOP never requests broad <code>&lt;all_urls&gt;</code> access.</li>
+        <li><code>storage</code>: Stores local preferences, export count, and optional Pro license status inside your browser.</li>
+      </ul>
+
+      <h2>4. Optional Paid Pro License Verification</h2>
+      <p>
+        Using the Free plan requires no account and sends zero network requests. If you purchase a Solo Pro or Agency
+        subscription through our checkout partner (<strong>Payhip</strong> with Stripe, or <strong>Dodo Payments</strong>)
+        and explicitly click <em>Activate Pro License</em> inside the extension, only the license key you entered is
+        transmitted to the payment provider's license verification endpoint to confirm active subscription status.
+        No screenshots, browsing history, or SOP content are ever transmitted.
+      </p>
+
+      <h2>5. Deleting Your Local Data</h2>
+      <p>
+        Because all guides live locally inside your browser, you can delete individual guides at any time inside the
+        PlainSOP popup or editor, or uninstall the extension to remove all stored extension data completely.
+      </p>
+
+      <h2>6. Contact &amp; Support</h2>
+      <p>
+        For privacy questions, security reports, or license support, contact us at:
+        <a href="mailto:plainsop@outlook.com">plainsop@outlook.com</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 PlainSOP · Support: <a href="mailto:plainsop@outlook.com">plainsop@outlook.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="manual.html">Manual</a>
+        <a href="templates.html">Templates</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

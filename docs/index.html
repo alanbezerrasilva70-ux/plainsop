@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainSOP — Private Offline Step-by-Step SOP &amp; PDF Guide Recorder</title>
+  <meta
+    name="description"
+    content="Turn browser clicks into step-by-step SOP guides 100% offline. Permanent HTML5 canvas PII blur and instant PDF, Markdown &amp; HTML export for Edge, Firefox, and Opera."
+  />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-mark" aria-hidden="true">P</span>
+        <span>PlainSOP</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Overview</a>
+        <a href="manual.html">Manual</a>
+        <a href="templates.html">Free Templates</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge badge-offline">100% Offline · Zero Cloud Uploads · Zero Accounts</span>
+        <h1>Private Step-by-Step SOP &amp; Guide Recorder for IT, MSP &amp; QA Teams.</h1>
+        <p class="hero-lead">
+          Turn browser clicks into clean documentation in seconds without uploading sensitive client screenshots
+          to third-party clouds. Permanently blur PII inside real PNG pixels and export clean PDF, Markdown, or
+          standalone HTML.
+        </p>
+
+        <div class="store-row" id="install">
+          <a href="#pricing" class="btn btn-primary">Microsoft Edge Add-ons (Coming Soon)</a>
+          <a href="#pricing" class="btn btn-secondary">Firefox Add-ons / AMO (Coming Soon)</a>
+          <a href="#pricing" class="btn btn-secondary">Opera &amp; Opera GX Add-ons (Coming Soon)</a>
+        </div>
+        <p class="store-note">
+          Official store listing buttons will link directly to each store as soon as initial review completes.
+          Need free SOP templates right now? <a href="templates.html">Download 5 B2B Markdown templates →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>3 Steps. Zero Cloud Exposure.</h2>
+        <p class="section-lead">
+          Built specifically for operations managers, managed service providers (MSPs), support desks, and QA engineers
+          who cannot risk leaking customer emails or portal screens to external servers.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-accent">Step 1 · Capture</span>
+            <h3>Click through any web workflow</h3>
+            <p>
+              PlainSOP injects on demand only on your active tab (zero <code>&lt;all_urls&gt;</code> permissions),
+              builds clear English instructions deterministically, and saves PNG screenshots strictly in local IndexedDB.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-warning">Step 2 · Irreversible Blur</span>
+            <h3>Destroy PII in real canvas pixels</h3>
+            <p>
+              Drag to pixelate or blackout emails, account IDs, and phone numbers — or run Auto-PII Regex Blur in Pro.
+              Pixels are permanently overwritten before export, never hidden with reversible CSS boxes.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-offline">Step 3 · Export</span>
+            <h3>PDF, Markdown &amp; standalone HTML</h3>
+            <p>
+              Paste clean Markdown straight into Notion, Confluence, or Jira, share a single-file offline HTML guide,
+              or save a crisp paginated PDF via native print layout.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Why Teams Switch from Cloud SOP Recorders</h2>
+        <p class="section-lead">
+          Keep full ownership of your documentation without $25–$35/month solo fees, 5-seat team minimums, or
+          mandatory cloud storage.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="highlight-col">PlainSOP (Offline-First)</th>
+                <th>Typical Cloud SOP Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Screenshot storage</td>
+                <td class="highlight-col">100% local IndexedDB in your browser</td>
+                <td>Uploaded to vendor cloud servers</td>
+              </tr>
+              <tr>
+                <td>Account &amp; login required</td>
+                <td class="highlight-col">Zero mandatory accounts</td>
+                <td>Account &amp; workspace sign-in required</td>
+              </tr>
+              <tr>
+                <td>Free tier guide limit</td>
+                <td class="highlight-col">Unlimited local guides (up to 12 steps each)</td>
+                <td>Often capped at 5 lifetime workflows or locked exports</td>
+              </tr>
+              <tr>
+                <td>Irreversible pixel PII blur</td>
+                <td class="highlight-col">Manual blur Free · Auto-PII Regex in Solo Pro</td>
+                <td>Usually locked behind $25–$35/mo+ Pro plans</td>
+              </tr>
+              <tr>
+                <td>Firefox native support (AMO)</td>
+                <td class="highlight-col">Yes (native Gecko MV3 + Edge + Opera)</td>
+                <td>Frequently Chromium-only with no official Firefox add-on</td>
+              </tr>
+              <tr>
+                <td>Solo Pro pricing</td>
+                <td class="highlight-col">$9/month or $69/year (no seat minimums)</td>
+                <td>$25–$35/month solo · $65–$85/month team minimums</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <h2>Simple, Transparent Pricing (USD)</h2>
+        <p class="section-lead">Start free offline forever. Upgrade only when you need unlimited steps, Auto-PII Regex Blur, or white-label exports.</p>
+
+        <div class="billing-toggle" role="group" aria-label="Billing interval">
+          <button id="billingMonthlyBtn" type="button" class="toggle-btn active">Monthly</button>
+          <button id="billingAnnualBtn" type="button" class="toggle-btn">Annual (Save 36%)</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card price-card">
+            <h3>Free</h3>
+            <p class="price-num">$0<span> / forever</span></p>
+            <ul>
+              <li>Unlimited local guides (up to 12 steps each)</li>
+              <li>Manual irreversible canvas pixel blur</li>
+              <li>Markdown, standalone HTML &amp; Print-to-PDF</li>
+              <li>5 free B2B SOP starter templates</li>
+              <li>Subtle PlainSOP footer on free exports</li>
+            </ul>
+            <a href="templates.html" class="btn btn-secondary">Browse Free Templates</a>
+          </article>
+
+          <article class="card price-card featured">
+            <span class="badge badge-accent">Best for IT, QA &amp; Solo Ops</span>
+            <h3>Solo Pro</h3>
+            <p class="price-num"><span id="soloPriceAmount">$9</span><span id="soloPricePeriod"> / month</span></p>
+            <p id="soloPriceNote" class="store-note">Cancel anytime. Or switch to $69/yr to save 36%.</p>
+            <ul>
+              <li>Unlimited steps per guide</li>
+              <li><strong>Auto-PII Regex Blur</strong> (emails, phones, cards, IPs)</li>
+              <li>Clean exports with zero PlainSOP footer</li>
+              <li>Full Pro B2B SOP template pack</li>
+              <li>License key activation (no account needed)</li>
+            </ul>
+            <a href="mailto:plainsop@outlook.com?subject=PlainSOP%20Solo%20Pro%20Early%20Access" class="btn btn-primary">
+              Get Solo Pro License
+            </a>
+          </article>
+
+          <article class="card price-card">
+            <h3>Freelancer / Agency</h3>
+            <p class="price-num">$19<span> / month</span></p>
+            <p class="store-note">Built for MSPs and consultants delivering branded client handoffs.</p>
+            <ul>
+              <li>Everything in Solo Pro</li>
+              <li>Custom company logo on PDF &amp; HTML headers</li>
+              <li>White-label client handoff playbooks</li>
+              <li>Local client workspace profiles</li>
+            </ul>
+            <a href="mailto:plainsop@outlook.com?subject=PlainSOP%20Agency%20License" class="btn btn-secondary">
+              Get Agency License
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <details class="card" open>
+          <summary>Do my screenshots ever get uploaded to a server?</summary>
+          <p>
+            No. PlainSOP stores all captured screenshots and SOP steps exclusively inside your browser's local
+            <code>IndexedDB</code> storage. There is no cloud sync, no account database, and no tracking telemetry.
+          </p>
+        </details>
+        <details class="card">
+          <summary>How is PlainSOP's PII blur truly permanent?</summary>
+          <p>
+            Redactions are painted directly onto an HTML5 <code>&lt;canvas&gt;</code> element and saved as a new PNG
+            image blob. The original sensitive pixels are permanently overwritten before you export PDF, HTML, or Markdown.
+          </p>
+        </details>
+        <details class="card">
+          <summary>Which browsers are supported?</summary>
+          <p>
+            PlainSOP launches natively on <strong>Microsoft Edge</strong>, <strong>Mozilla Firefox</strong> (and
+            Firefox-based browsers like Zen, Floorp, and Waterfox), and <strong>Opera / Opera GX</strong> using
+            minimal Manifest V3 permissions.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 PlainSOP · Offline-First Documentation Tools · Support: <a href="mailto:plainsop@outlook.com">plainsop@outlook.com</a></div>
+      <div class="footer-links">
+        <a href="manual.html">Manual</a>
+        <a href="templates.html">Templates</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

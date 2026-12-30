@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to PlainSOP — Offline SOP &amp; Guide Recorder</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="onboarding.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero card">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img src="icons/icon-128.png" alt="PlainSOP logo" class="hero-logo" />
+          <div>
+            <span class="badge badge-offline">Local Storage Only · Zero Accounts</span>
+            <h1>Welcome to PlainSOP — Your guides never leave your browser.</h1>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="openEditorTopBtn" type="button" class="btn btn-primary">Open Local Editor</button>
+          <a
+            href="https://alanbezerrasilva70-ux.github.io/plainsop/manual.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            Full Online Manual ↗
+          </a>
+        </div>
+      </div>
+      <p class="hero-subtitle">
+        Capture browser clicks, permanently redact client PII directly inside HTML5 canvas pixels,
+        and export clean PDF, Markdown, or standalone HTML for Notion, Confluence, and Jira.
+      </p>
+    </header>
+
+    <section class="section">
+      <h2>4-Step Quick Start</h2>
+      <div class="steps-grid">
+        <article class="card step-box">
+          <span class="step-num">1</span>
+          <h3>Pin PlainSOP to the toolbar</h3>
+          <p>Keep one-click recording handy in Microsoft Edge, Firefox, or Opera / Opera GX.</p>
+          <div class="pin-diagram" aria-label="Toolbar pin visual guide">
+            <span class="toolbar-chip">Puzzle Icon</span>
+            <span class="arrow">→</span>
+            <span class="toolbar-chip active">Pin PlainSOP</span>
+          </div>
+        </article>
+
+        <article class="card step-box">
+          <span class="step-num">2</span>
+          <h3>Start Recording on any web app</h3>
+          <p>Open any regular webpage, click the PlainSOP icon, and press <strong>Start Recording</strong>.</p>
+        </article>
+
+        <article class="card step-box">
+          <span class="step-num">3</span>
+          <h3>Click through your workflow</h3>
+          <p>PlainSOP builds clear English captions deterministically and saves PNG screenshots in IndexedDB.</p>
+        </article>
+
+        <article class="card step-box">
+          <span class="step-num">4</span>
+          <h3>Blur PII &amp; export offline</h3>
+          <p>Paint permanent pixel redaction over emails/IDs and export to <strong>PDF, Markdown, or HTML</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How Offline Privacy Works &amp; Honest Limits</h2>
+      <div class="accordion">
+        <details class="card" open>
+          <summary>How are step descriptions generated without cloud AI?</summary>
+          <p>
+            PlainSOP reads standard semantic HTML attributes (<code>aria-label</code>, button text,
+            <code>placeholder</code>, and form labels) locally in your browser. Password fields are never logged.
+          </p>
+        </details>
+        <details class="card">
+          <summary>Why is canvas redaction safer than CSS overlays?</summary>
+          <p>
+            CSS boxes can be removed by inspecting an exported file. PlainSOP draws opaque pixelation or
+            solid blocks directly onto an HTML5 <code>&lt;canvas&gt;</code> and writes a brand-new PNG blob
+            into IndexedDB, permanently destroying the underlying sensitive pixels.
+          </p>
+        </details>
+        <details class="card">
+          <summary>Known browser security limits (restricted pages &amp; iframes)</summary>
+          <p>
+            Browser internal pages (<code>edge://</code>, <code>about:</code>, <code>opera://</code>, and add-on stores)
+            block all extensions by design. Cross-origin iframes and closed Shadow DOM components cannot be
+            inspected automatically; you can edit any step caption manually inside the editor.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="templates">
+      <div class="section-header">
+        <div>
+          <h2>B2B SOP Templates Gallery</h2>
+          <p class="section-sub">Load any free starter template directly into your local editor or download as Markdown.</p>
+        </div>
+      </div>
+      <div id="freeTemplatesGrid" class="templates-grid"></div>
+
+      <h3 class="sub-heading">Pro &amp; Agency Template Packs</h3>
+      <div id="proTemplatesGrid" class="templates-grid"></div>
+    </section>
+
+    <section class="section two-col" id="pricing">
+      <div>
+        <h2>Simple, Transparent Pricing</h2>
+        <p class="section-sub">No mandatory team minimums. Keep every screenshot offline on your machine.</p>
+        <div class="pricing-grid">
+          <article class="card price-card">
+            <h3>Free</h3>
+            <p class="price">$0<span> / forever</span></p>
+            <ul>
+              <li>Unlimited local guides (up to 12 steps each)</li>
+              <li>Manual irreversible canvas pixel blur</li>
+              <li>Markdown, standalone HTML &amp; Print-to-PDF</li>
+              <li>5 free B2B SOP starter templates</li>
+              <li>Subtle PlainSOP footer on exports</li>
+            </ul>
+            <span class="badge badge-offline">Included Now</span>
+          </article>
+
+          <article class="card price-card featured">
+            <span class="badge badge-accent">Most Popular</span>
+            <h3>Solo Pro</h3>
+            <p class="price">$9<span> / mo</span></p>
+            <p class="price-alt">or <strong>$69/yr</strong> (save 36%)</p>
+            <ul>
+              <li>Unlimited steps per guide</li>
+              <li><strong>Auto-PII Regex Blur</strong> (emails, phones, cards, IPs)</li>
+              <li>Clean exports with zero PlainSOP footer</li>
+              <li>Full Pro B2B SOP template pack</li>
+              <li>Local backup bundle export</li>
+            </ul>
+            <a id="soloCheckoutLink" href="#activate" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Upgrade to Solo Pro
+            </a>
+          </article>
+
+          <article class="card price-card">
+            <h3>Freelancer / Agency</h3>
+            <p class="price">$19<span> / mo</span></p>
+            <ul>
+              <li>Everything in Solo Pro</li>
+              <li>Custom company logo on PDF &amp; HTML headers</li>
+              <li>White-label client handoff playbooks</li>
+              <li>Local client workspace profiles</li>
+            </ul>
+            <a id="agencyCheckoutLink" href="#activate" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Upgrade to Agency
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <aside class="card license-card" id="activate">
+        <h2>Activate Pro License</h2>
+        <p class="section-sub">
+          Current plan: <strong id="currentPlanLabel">Free</strong>
+        </p>
+        <label for="licenseInput" class="field-label">License Key</label>
+        <input
+          id="licenseInput"
+          type="text"
+          class="text-input"
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          autocomplete="off"
+        />
+        <div class="license-actions">
+          <button id="activateBtn" type="button" class="btn btn-primary">Activate Pro License</button>
+          <button id="deactivateBtn" type="button" class="btn btn-subtle hidden">Deactivate</button>
+        </div>
+        <p id="licenseStatus" class="status-text" role="status"></p>
+        <p class="privacy-note">
+          <strong>Privacy guarantee:</strong> PlainSOP never phones home in the background. License keys are checked
+          only when you explicitly click <em>Activate Pro License</em>. Support: <code>plainsop@outlook.com</code>.
+        </p>
+      </aside>
+    </section>
+  </div>
+
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

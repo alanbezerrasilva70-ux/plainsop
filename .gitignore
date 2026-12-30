@@ -1,0 +1,10 @@
+dist/
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+GUIA_ESTUDOS_E_CONTAS_PLAINSOP.md
+*.pdf
+*.mp4
+.env
+.env.*
