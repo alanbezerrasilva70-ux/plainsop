@@ -4,6 +4,7 @@ Thumbs.db
 *.log
 node_modules/
 GUIA_ESTUDOS_E_CONTAS_PLAINSOP.md
+painel-privado.html
 *.pdf
 *.mp4
 .env
